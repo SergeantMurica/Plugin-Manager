@@ -1,0 +1,115 @@
+{
+  "manifest_version": 3,
+  "name": "Plugin Manager",
+  "version": "1.0.0",
+  "description": "Tabbed host for every plugin in the Plugins folder.",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "activeTab",
+    "scripting",
+    "clipboardWrite",
+    "tabs",
+    "alarms",
+    "idle",
+    "clipboardRead"
+  ],
+  "host_permissions": [
+    "https://*.gorgias.com/*",
+    "https://admin.shopify.com/*",
+    "https://dash.metapcs.com/*",
+    "https://metapcs-platform.web.app/*",
+    "https://app.ringcentral.com/*",
+    "https://firestore.googleapis.com/*",
+    "https://identitytoolkit.googleapis.com/*",
+    "https://securetoken.googleapis.com/*",
+    "https://help.metapcs.com/*"
+  ],
+  "action": {
+    "default_title": "Plugin Manager"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "optional_host_permissions": [
+    "https://app.workmatepos.co/*",
+    "https://workmate.apps.prod.teifi.dev/*",
+    "https://*/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://dash.metapcs.com/*",
+        "https://metapcs-platform.web.app/*"
+      ],
+      "js": [
+        "Plugins/!!Notes/sku-discount.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://admin.shopify.com/*",
+        "https://app.workmatepos.co/*",
+        "https://workmate.apps.prod.teifi.dev/*"
+      ],
+      "js": [
+        "Plugins/!!Notes/lib/daily-update.js",
+        "Plugins/!!Notes/content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://admin.shopify.com/*"
+      ],
+      "js": [
+        "Plugins/Dashboard-Tool/warranty/content.js"
+      ],
+      "css": [
+        "Plugins/Dashboard-Tool/warranty/content.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://dash.metapcs.com/*",
+        "https://metapcs-platform.web.app/*"
+      ],
+      "js": [
+        "Plugins/Dashboard-Tool/outreach/content.js",
+        "Plugins/Dashboard-Tool/my-runs/notes-model.js",
+        "Plugins/Dashboard-Tool/my-runs/content.js"
+      ],
+      "css": [
+        "Plugins/Dashboard-Tool/my-runs/notes.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://admin.shopify.com/*",
+        "https://*.gorgias.com/*",
+        "https://*.workmatepos.co/*",
+        "https://workmate.apps.prod.teifi.dev/*"
+      ],
+      "js": [
+        "Plugins/metapcs-toolbox/content/linkify.js"
+      ],
+      "css": [
+        "Plugins/metapcs-toolbox/content/linkify.css"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}

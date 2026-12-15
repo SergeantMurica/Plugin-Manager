@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="popup.css" />
+    <link rel="stylesheet" href="../../interface.css" />
+    <script src="../../theme.js"></script>
+  </head>
+  <body>
+    <p id="dashboardLoading" role="status">Loading dashboard...</p>
+    <p id="dashboardError" class="error" role="alert" hidden></p>
+    <main id="dashboardWorkspace" aria-busy="true" inert></main>
+    <template id="warrantyTemplate">
+    <section id="authView" hidden>
+      <header class="top"><h1>Warranty tracker</h1></header>
+      <form id="authForm" autocomplete="on" novalidate>
+        <label class="field" id="nameField" hidden>
+          <span>Your name <em>shown on orders</em></span>
+          <input
+            id="authName"
+            type="text"
+            autocomplete="name"
+            placeholder="e.g. Alex"
+          />
+        </label>
+        <label class="field">
+          <span>Email</span>
+          <input
+            id="authEmail"
+            type="email"
+            autocomplete="email"
+            placeholder="Use MetaPCs email"
+          />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input
+            id="authPass"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Enter your 6 character password"
+          />
+        </label>
+        <p class="error" id="authError" role="alert" hidden></p>
+        <div class="actions">
+          <button type="button" id="authToggle" class="ghost">
+            Create account
+          </button>
+          <button type="submit" id="authSubmit" class="primary">Sign in</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="mainView" hidden>
+      <header class="top">
+        <div class="brand-logo-container">
+          <img
+            class="brand-logo"
+            src="warranty/icons/icon128.png"
+            alt="Warranty Upsell Tracker logo"
+          />
+        </div>
+        <h1>Warranty Upsells Tracker</h1>
+        <span class="count"
+          ><span id="count">0 logged</span> ·
+          <button
+            type="button"
+            id="signOut"
+            class="link"
+            title="Sign out"
+          ></button
+        ></span>
+      </header>
+
+      <form id="form" autocomplete="off" novalidate>
+        <div class="row">
+          <label class="field">
+            <span>Order number</span>
+            <input id="order" type="text" placeholder="MPC2636599" />
+          </label>
+          <label class="field">
+            <span>Phone <em>optional</em></span>
+            <input
+              id="phone"
+              type="tel"
+              inputmode="tel"
+              placeholder="(555) 123-4567"
+            />
+          </label>
+        </div>
+        <div class="row">
+          <label class="field">
+            <span>Customer <em>optional</em></span>
+            <input id="name" type="text" placeholder="e.g. John Smith" />
+          </label>
+          <label class="field">
+            <span>System price <em>optional</em></span>
+            <input
+              id="systemPrice"
+              type="number"
+              min="0"
+              step="0.01"
+              inputmode="decimal"
+              placeholder="e.g. 3150"
+            />
+          </label>
+        </div>
+        <label class="field">
+          <span>Email <em>optional</em></span>
+          <input
+            id="email"
+            type="email"
+            inputmode="email"
+            placeholder="name@email.com"
+          />
+        </label>
+
+        <p class="hint" id="hint" role="status" hidden></p>
+        <p class="error" id="error" role="alert" hidden></p>
+
+        <div class="actions">
+          <label
+            class="toggle"
+            title="Watercooled pricing: 2-yr $499 · 3-yr $799"
+          >
+            <input id="watercooled" type="checkbox" />
+            Watercooled
+          </label>
+          <label
+            class="toggle"
+            title="Custom build pricing: 2-yr $180 · 3-yr $270"
+          >
+            <input id="custom" type="checkbox" />
+            Custom build
+          </label>
+          <button type="button" id="clear" class="ghost" hidden>Clear</button>
+          <button type="submit" class="primary">Log contact</button>
+        </div>
+      </form>
+
+      <section class="log">
+        <div class="tabs" id="tabs" role="tablist" aria-label="Filter"></div>
+        <input
+          id="search"
+          type="search"
+          placeholder="Search order, phone, customer or teammate"
+        />
+        <div class="stats" id="stats" hidden></div>
+        <div class="scroll" id="scroll">
+          <div id="list"></div>
+          <p class="empty" id="empty">Nothing logged yet.</p>
+        </div>
+        <footer class="foot">
+          <div class="foot-actions">
+            <button type="button" id="backup" class="link" title="Keep an always-current copy of your customer details in a file on this computer">Backup file</button>
+            <button type="button" id="import" class="link" title="Restore customer details from a CSV export or a backup file">Import</button>
+            <input type="file" id="importFile" accept=".csv,text/csv,.json,application/json" hidden />
+            <button type="button" id="statsToggle" class="link">A/B stats</button>
+            <button type="button" id="export" class="link">Export CSV</button>
+            <button type="button" id="scrub" class="link danger" hidden>Scrub Firestore</button>
+          </div>
+        </footer>
+      </section>
+    </section>
+
+    
+  
+    </template>
+    <template id="outreachTemplate">
+    <header class="top">
+      <div class="brand-logo-container">
+        <img class="brand-logo" src="outreach/icons/icon128.png" alt="Pound List Tool logo" />
+      </div>
+      <h1>Pound List Tool</h1>
+      <span id="repLabel"></span>
+    </header>
+
+    <p class="claim" id="claim" role="status" hidden></p>
+
+    <form id="lead" autocomplete="off" novalidate>
+      <div class="lead-top">
+        <span class="tag" id="leadId">No lead open</span>
+        <select id="type" class="chip" aria-label="Lead type"></select>
+        <button type="button" id="readPage" class="ghost small" title="Reload details from the open Dash lead">Read page</button>
+      </div>
+      <p class="hint lead-activity" id="leadActivity" data-for="financing abandoned helpdesk other" role="status" hidden></p>
+      <div class="actions lead-actions" data-for="financing abandoned helpdesk other">
+        <button type="button" id="markCalled" class="ghost">Mark called</button>
+        <button type="button" id="markEmailed" class="ghost">Mark emailed</button>
+        <button type="button" id="markTexted" class="ghost">Mark texted</button>
+        <button type="button" id="unclaimLead" class="ghost" title="Remove your claim and return this lead to Not contacted">Unclaim · Not contacted</button>
+      </div>
+      <div class="actions" data-for="financing abandoned">
+        <select id="regularStatus" class="chip" aria-label="Regular lead status">
+          <option value="attempted">No answer / Attempted</option>
+          <option value="contacted">Contacted</option>
+          <option value="callback">Callback</option>
+          <option value="sold">Sold</option>
+          <option value="declined">Declined</option>
+        </select>
+        <button type="button" id="saveRegularStatus" class="primary">Save Regular status</button>
+      </div>
+      <div class="row">
+        <label class="field">
+          <span>Customer</span>
+          <input id="customer" type="text" placeholder="e.g. Tammy Johnson" />
+        </label>
+        <label class="field">
+          <span>Phone</span>
+          <input id="phone" type="tel" inputmode="tel" placeholder="(555) 123-4567" />
+        </label>
+      </div>
+      <div class="row">
+        <label class="field">
+          <span>Email <em>optional</em></span>
+          <input id="email" type="email" placeholder="name@email.com" />
+        </label>
+        <label class="field">
+          <span>Order <em>optional</em></span>
+          <input id="order" type="text" placeholder="MPC2635926" />
+        </label>
+      </div>
+      <div class="row" data-for="financing">
+        <label class="field">
+          <span>Lender</span>
+          <input id="lender" type="text" placeholder="e.g. Progressive" />
+        </label>
+        <label class="field">
+          <span>Approved</span>
+          <input id="amount" type="text" inputmode="decimal" placeholder="e.g. 1,050.00" />
+        </label>
+      </div>
+      <div class="row" data-for="financing warranty">
+        <label class="field">
+          <span>System price <em>for warranty $</em></span>
+          <input id="systemPrice" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 3150" />
+        </label>
+        <div class="field">
+          <span>&nbsp;</span>
+          <label class="toggle" title="Watercooled pricing: 2-yr $499 · 3-yr $799">
+            <input id="watercooled" type="checkbox" />
+            Watercooled
+          </label>
+          <label class="toggle" title="Custom build pricing: 2-yr $180 · 3-yr $270">
+            <input id="custom" type="checkbox" />
+            Custom build
+          </label>
+        </div>
+      </div>
+
+      <div class="wt" id="wtBox" data-for="warranty" hidden>
+        <p class="hint" id="wtHint" role="status" hidden></p>
+        <div class="actions">
+          <select id="wtStatus" class="chip" aria-label="Warranty Tool status"></select>
+          <select id="wtAttempt" class="chip" aria-label="Warranty no-answer attempt" hidden>
+            <option value="first">First attempt</option>
+            <option value="second">Second attempt</option>
+            <option value="last">Last attempt</option>
+          </select>
+          <button type="button" id="wtLog" class="primary">Log in Warranty Tool</button>
+          <button type="button" id="wtOpen" class="ghost" title="Prefill and open the Warranty Upsell Tracker tab">Open tracker</button>
+        </div>
+      </div>
+      <p class="error" id="error" role="alert" hidden></p>
+    </form>
+
+    <section class="card">
+      <div class="tabs-main" id="scriptTabs" role="tablist" aria-label="Text and email templates"></div>
+      <div class="script-tools" id="scriptTools"></div>
+      <div class="script" id="script"></div>
+    </section>
+
+      <details class="settings">
+        <summary>Sender details</summary>
+        <div class="row">
+          <label class="field">
+            <span>Your name <em>shown in messages</em></span>
+            <input id="rep" type="text" placeholder="e.g. Alex" />
+          </label>
+          <label class="field">
+            <span>Callback number <em>optional</em></span>
+            <input id="callback" type="tel" placeholder="(555) 123-4567" />
+          </label>
+        </div>
+      </details>
+
+    
+  
+    </template>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
