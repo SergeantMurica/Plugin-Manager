@@ -1,0 +1,39 @@
+/* Shared control geometry; each plugin keeps its own workspace layout. */
+html {
+  scrollbar-color: var(--line) var(--bg);
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+button:not(.tab), input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+  border-radius: 3px;
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+button:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, summary:focus-visible, a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):focus-visible,
+select:focus-visible, textarea:focus-visible {
+  box-shadow: none;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

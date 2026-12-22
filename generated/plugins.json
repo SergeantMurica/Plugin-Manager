@@ -1,0 +1,23 @@
+[
+  {
+    "id": "!!Notes",
+    "name": "Work Mate Assistant",
+    "version": "1.1.0",
+    "url": "Plugins/!!Notes/popup.html",
+    "icon": "Plugins/!!Notes/icons/icon16.png"
+  },
+  {
+    "id": "Dashboard-Tool",
+    "name": "Dashboard Tool",
+    "version": "2.0.0",
+    "url": "Plugins/Dashboard-Tool/popup.html",
+    "icon": "Plugins/Dashboard-Tool/warranty/icons/icon16.png"
+  },
+  {
+    "id": "metapcs-toolbox",
+    "name": "META PC Toolbox",
+    "version": "1.1.0",
+    "url": "Plugins/metapcs-toolbox/popup.html",
+    "icon": "Plugins/metapcs-toolbox/icons/icon16.png"
+  }
+]
