@@ -23,6 +23,7 @@
     "https://firestore.googleapis.com/*",
     "https://identitytoolkit.googleapis.com/*",
     "https://securetoken.googleapis.com/*",
+    "https://metapcs.gorgias.com/*",
     "https://help.metapcs.com/*"
   ],
   "action": {
@@ -88,10 +89,22 @@
       "js": [
         "Plugins/Dashboard-Tool/outreach/content.js",
         "Plugins/Dashboard-Tool/my-runs/notes-model.js",
-        "Plugins/Dashboard-Tool/my-runs/content.js"
+        "Plugins/Dashboard-Tool/my-runs/content.js",
+        "Plugins/Dashboard-Tool/rma/model.js",
+        "Plugins/Dashboard-Tool/rma/content.js"
       ],
       "css": [
         "Plugins/Dashboard-Tool/my-runs/notes.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://metapcs.gorgias.com/*"
+      ],
+      "js": [
+        "Plugins/Gorgias-Tool/model.js",
+        "Plugins/Gorgias-Tool/content.js"
       ],
       "run_at": "document_idle"
     },

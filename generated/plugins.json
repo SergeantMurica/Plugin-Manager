@@ -14,6 +14,13 @@
     "icon": "Plugins/Dashboard-Tool/warranty/icons/icon16.png"
   },
   {
+    "id": "Gorgias-Tool",
+    "name": "Gorgias Tool",
+    "version": "1.0.0",
+    "url": "Plugins/Gorgias-Tool/popup.html",
+    "icon": "Plugins/Gorgias-Tool/icons/icon16.png"
+  },
+  {
     "id": "metapcs-toolbox",
     "name": "META PC Toolbox",
     "version": "1.1.0",
