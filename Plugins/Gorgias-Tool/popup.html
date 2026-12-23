@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gorgias Support queue</title>
+    <link rel="stylesheet" href="../../interface.css">
+    <link rel="stylesheet" href="popup.css">
+    <script src="../../theme.js"></script>
+    <script src="model.js"></script>
+    <script src="popup.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <h1>Gorgias Support queue</h1>
+      <p>Read-only, all Support views. Snoozed and closed tickets are excluded. Open Gorgias and expand Support before refreshing.</p>
+      <p>Score = age since creation (hours) + highest matching view bonus + native priority bonus. Highest score first; ties go oldest first. Set all bonuses to zero for strict oldest-to-newest.</p>
+      <button type="button" id="refresh" disabled>Refresh all Support views</button>
+      <p id="status" role="status" aria-live="polite">Loading settings...</p>
+      <details>
+        <summary>Priority bonuses (hours)</summary>
+        <form id="weights">
+          <fieldset id="viewWeights"><legend>Support views</legend></fieldset>
+          <fieldset id="priorityWeights"><legend>Gorgias native priority</legend></fieldset>
+          <button type="submit" id="save" disabled>Save bonuses and re-rank</button>
+        </form>
+      </details>
+      <label class="search">Filter ranked queue <input id="search" type="search" placeholder="Subject, ticket ID or view"></label>
+      <ol id="queue"></ol>
+    </main>
+  </body>
+</html>
